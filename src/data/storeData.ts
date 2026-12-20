@@ -1,4 +1,4 @@
-﻿export type CategoryId = 'todo' | 'marvel' | 'kpop' | 'armables' | 'peluches' | 'regalos';
+﻿export type CategoryId = 'todo' | 'toystory' | 'marvel' | 'kpop' | 'armables' | 'peluches' | 'regalos';
 
 export interface ColorVariant {
   name: string;
@@ -38,6 +38,7 @@ export const HOLIDAY_DISCOUNT_RATE = 0.15;
 
 export const CATEGORIES: Array<{ id: CategoryId; label: string }> = [
   { id: 'todo', label: 'Todo Juguetes' },
+  { id: 'toystory', label: 'Toy Story' },
   { id: 'marvel', label: 'Marvel & Héroes' },
   { id: 'kpop', label: 'K-Pop & Kawaii' },
   { id: 'armables', label: 'Armables & Robots' },
@@ -56,7 +57,7 @@ export const PRODUCTS: Product[] = [
     oldPrice: 48000,
     badge: '-19%',
     badgeTone: 'red',
-    image: 'images/toy-spider.jpg',
+    image: 'images/spiderman.webp',
     editions: ['Estándar', 'Deluxe', 'Pack x2'],
     colors: [
       { name: 'Rojo & Azul', hex: '#DC2626' },
@@ -174,6 +175,87 @@ export const PRODUCTS: Product[] = [
     description:
       'El clásico infaltable bajo el árbol de Navidad: oso de peluche suave con bufanda navideña, presentado en caja decorada con tarjeta para dedicar.',
     rating: '4.9',
+  },
+  {
+    id: 'buzz-lightyear-espacial',
+    name: 'Buzz Lightyear Guardián Espacial',
+    subtitle: 'Alas desplegables + luces y sonidos',
+    category: 'toystory',
+    tags: ['todo', 'toystory', 'regalos'],
+    price: 45900,
+    oldPrice: 54900,
+    badge: 'TOY STORY',
+    badgeTone: 'green',
+    image: 'images/buzz.avif',
+    editions: ['Estándar', 'Con Sonido'],
+    colors: [
+      { name: 'Blanco & Verde', hex: '#16A34A' },
+      { name: 'Violeta Galaxia', hex: '#7E22CE' },
+    ],
+    ageLabel: '+4 años • Articulado',
+    description:
+      'Figura de acción Buzz Lightyear con casco retráctil, alas desplegables y detalles originales. Ideal para fans de Toy Story.',
+    rating: '5.0',
+  },
+  {
+    id: 'woody-comisario-clasico',
+    name: 'Woody Comisario Toy Story',
+    subtitle: 'Sombrero desmontable + cuerda parlante',
+    category: 'toystory',
+    tags: ['todo', 'toystory', 'regalos'],
+    price: 43900,
+    oldPrice: 52000,
+    badge: 'CLÁSICO',
+    badgeTone: 'gold',
+    image: 'images/woody.webp',
+    editions: ['Estándar', 'Ed. Deluxe'],
+    colors: [
+      { name: 'Clásico Vaquero', hex: '#CA8A04' },
+    ],
+    ageLabel: '+4 años • Colección',
+    description:
+      'Muñeco del Comisario Woody con sombrero de vaquero, chaleco de tela y cuerpo flexible listo para vivir aventuras.',
+    rating: '4.9',
+  },
+  {
+    id: 'rex-dinosaurio-toy-story',
+    name: 'Rex Dinosaurio Toy Story',
+    subtitle: 'Mandíbula y cola articuladas',
+    category: 'toystory',
+    tags: ['todo', 'toystory', 'regalos'],
+    price: 34900,
+    oldPrice: 41900,
+    badge: 'NUEVO',
+    badgeTone: 'green',
+    image: 'images/rex.webp',
+    editions: ['Mediano', 'Grande'],
+    colors: [
+      { name: 'Verde Dino', hex: '#15803D' },
+    ],
+    ageLabel: '+3 años • Resistente',
+    description:
+      'El simpático T-Rex verde de Toy Story con brazos, patas y mandíbula móvil. Súper resistente para jugar todos los días.',
+    rating: '4.8',
+  },
+  {
+    id: 'tiro-al-blanco-toy-story',
+    name: 'Tiro al Blanco Toy Story',
+    subtitle: 'Caballito suave con montura y estribos',
+    category: 'toystory',
+    tags: ['todo', 'toystory', 'peluches', 'regalos'],
+    price: 37900,
+    oldPrice: 44900,
+    badge: 'FAVORITO',
+    badgeTone: 'red',
+    image: 'images/tiro-al-blanco.png',
+    editions: ['Clásico', 'Pack c/ Woody'],
+    colors: [
+      { name: 'Marrón & Crema', hex: '#92400E' },
+    ],
+    ageLabel: '+3 años • Suave',
+    description:
+      'El fiel compañero de Woody: Tiro al Blanco con textura súper suave, montura detallada y postura firme para jugar o decorar.',
+    rating: '5.0',
   },
 ];
 
