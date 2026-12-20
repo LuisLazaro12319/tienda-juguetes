@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { BagDrawer } from './components/BagDrawer';
 import { FairyLightsGarland } from './components/FairyLightsGarland';
+import { HeroPerfilMovil } from './components/HeroPerfilMovil';
 import { MagicSnowCanvas } from './components/MagicSnowCanvas';
 import { MysteryGiftModal } from './components/MysteryGiftModal';
 import { ProductModal } from './components/ProductModal';
@@ -45,8 +46,11 @@ export default function App() {
   const [couponUnlocked, setCouponUnlocked] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [addedCardId, setAddedCardId] = useState<string | null>(null);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [mobileCatsOpen, setMobileCatsOpen] = useState(false);
 
   const catalogRef = useRef<HTMLElement | null>(null);
+  const mobileSearchRef = useRef<HTMLInputElement | null>(null);
   const base = import.meta.env.BASE_URL;
 
   useEffect(() => {
@@ -158,8 +162,8 @@ export default function App() {
     <div id="top" className="relative min-h-screen bg-[#F8FAFC] text-[#111827]">
       <MagicSnowCanvas enabled={magicOn} />
 
-      {/* Barra superior promo navideña */}
-      <div className="relative z-40 bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#15803D] px-3.5 py-2 text-[11px] text-white sm:text-xs">
+      {/* Barra superior promo navideña (solo PC; en móvil abre directo en el banner) */}
+      <div className="relative z-40 hidden bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#15803D] px-3.5 py-2 text-[11px] text-white sm:text-xs md:block">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5 font-semibold">
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FEF08A]" />
@@ -188,8 +192,8 @@ export default function App() {
         </div>
       </div>
 
-      {/* Header principal (Mobile-First limpio y sin desborde) */}
-      <header className="sticky top-0 z-40 border-b border-gray-200/90 bg-white/95 backdrop-blur-md">
+      {/* Header principal (solo PC; en móvil se usa HeroPerfilMovil + barra inferior) */}
+      <header className="sticky top-0 z-40 hidden border-b border-gray-200/90 bg-white/95 backdrop-blur-md md:block">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3.5 py-3 sm:px-6">
           {/* LOGO + "TIENDA" al lado */}
           <a href="#top" className="flex shrink-0 items-center gap-2.5">
@@ -272,8 +276,11 @@ export default function App() {
         <FairyLightsGarland enabled={magicOn} />
       </header>
 
-      {/* HERO CAMPAÑA JUGUETERÍA NAVIDEÑA */}
-      <section className="px-3.5 pt-4 pb-6 sm:px-6 sm:pt-7 sm:pb-10">
+      {/* HERO PERFIL MÓVIL */}
+      <HeroPerfilMovil magicOn={magicOn} onToggleMagic={() => setMagicOn((v) => !v)} />
+
+      {/* HERO CAMPAÑA JUGUETERÍA NAVIDEÑA (PC) */}
+      <section className="hidden px-3.5 pt-4 pb-6 sm:px-6 sm:pt-7 sm:pb-10 md:block">
         <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#168A42] via-[#15803D] to-[#116330] text-white shadow-[0_24px_60px_-20px_rgba(21,128,61,0.45)]">
           <div className="grid items-center lg:grid-cols-12">
             {/* Imagen primero en móvil */}
@@ -350,46 +357,12 @@ export default function App() {
       </section>
 
       {/* CATÁLOGO INTERACTIVO MOBILE-FIRST (2 columnas en móvil, 3 en PC) */}
-      <section ref={catalogRef} id="catalogo" className="mx-auto max-w-6xl px-3.5 pb-12 sm:px-6">
-        {/* Buscador móvil + Orden */}
-        <div className="mb-3 flex gap-2 md:hidden">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Marvel, K-Pop, robot..."
-              className="h-10 w-full rounded-xl border border-gray-200 bg-white pr-8 pl-9 text-xs font-medium text-[#111827] outline-none focus:border-[#15803D]"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Borrar búsqueda"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-gray-400"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as 'destacados' | 'menor' | 'mayor')}
-            aria-label="Ordenar juguetes"
-            className="h-10 shrink-0 rounded-xl border border-gray-200 bg-white px-2.5 py-0 text-xs leading-10 font-bold text-[#111827] outline-none focus:border-[#15803D]"
-          >
-            <option value="destacados">Destacados</option>
-            <option value="menor">Menor precio</option>
-            <option value="mayor">Mayor precio</option>
-          </select>
-        </div>
-
+      <section ref={catalogRef} id="catalogo" className="mx-auto max-w-6xl px-3.5 pt-4 pb-12 sm:px-6 md:pt-0">
         {/* Encabezado catálogo */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-editorial text-2xl text-[#111827] sm:text-3xl">
-              {onlyFavorites ? 'Tus Juguetes Favoritos' : 'Catálogo Navidad: Marvel, K-Pop & Más'}
+              {onlyFavorites ? 'Tus Juguetes Favoritos' : 'Catálogo Navidad'}
             </h2>
             <p className="text-xs text-gray-500">
               Tocá cualquier juguete para elegir modelo, edición y papel de regalo gratis
@@ -410,8 +383,107 @@ export default function App() {
           </div>
         </div>
 
-        {/* Categorías scrolleables */}
-        <div className="no-scrollbar -mx-3.5 mt-3.5 flex items-center gap-2 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:px-0">
+        {/* BARRA MÓVIL: lupa + filtros + categorías deslizantes con el dedo */}
+        <div className="mt-3 md:hidden">
+          <div className="flex items-center border-b border-gray-200">
+            <div className="flex shrink-0 items-center gap-1 pr-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSearchOpen((prev) => {
+                    const next = !prev;
+                    if (next) setTimeout(() => mobileSearchRef.current?.focus(), 60);
+                    return next;
+                  });
+                }}
+                aria-label="Buscar juguete"
+                className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors ${
+                  mobileSearchOpen || searchQuery ? 'text-[#15803D]' : 'text-[#111827]'
+                }`}
+              >
+                <Search className="h-[19px] w-[19px]" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMobileCatsOpen(true)}
+                aria-label="Ver todas las categorías"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-[#111827]"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="4" x2="20" y1="6" y2="6" />
+                  <line x1="4" x2="20" y1="12" y2="12" />
+                  <line x1="4" x2="20" y1="18" y2="18" />
+                  <circle cx="9" cy="6" r="1.5" fill="currentColor" />
+                  <circle cx="15" cy="12" r="1.5" fill="currentColor" />
+                  <circle cx="11" cy="18" r="1.5" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="flex flex-1 items-center gap-5 overflow-x-auto px-1 whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {CATEGORIES.map((cat) => {
+                const active = !onlyFavorites && activeCat === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setOnlyFavorites(false);
+                      setActiveCat(cat.id);
+                    }}
+                    className={`shrink-0 border-b-2 py-2.5 text-xs font-extrabold tracking-wider uppercase transition-colors ${
+                      active
+                        ? 'border-[#15803D] text-[#15803D]'
+                        : 'border-transparent text-gray-500 hover:text-[#111827]'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {(mobileSearchOpen || searchQuery.length > 0) && (
+            <div className="relative mt-3">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <input
+                ref={mobileSearchRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Buscar juguete"
+                className="h-10 w-full rounded-xl border border-gray-200 bg-white pr-9 pl-10 text-sm text-[#111827] placeholder:text-gray-400 outline-none focus:border-[#15803D]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Borrar búsqueda"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-400"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+          )}
+
+          {onlyFavorites && (
+            <div className="mt-2.5">
+              <button
+                type="button"
+                onClick={() => setOnlyFavorites(false)}
+                className="rounded-full bg-[#DC2626] px-3.5 py-1 text-xs font-bold text-white"
+              >
+                ✕ Quitar filtro Favoritos ({wishlist.length})
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Categorías scrolleables (PC) */}
+        <div className="no-scrollbar mt-3.5 hidden items-center gap-2 overflow-x-auto pb-1 md:flex">
           {CATEGORIES.map((cat) => {
             const active = !onlyFavorites && activeCat === cat.id;
             return (
@@ -734,6 +806,54 @@ export default function App() {
       </nav>
 
       {/* Modales y Drawers */}
+      {mobileCatsOpen && (
+        <div
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-black/60 backdrop-blur-xs md:hidden"
+          onClick={() => setMobileCatsOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Categorías"
+            className="w-full rounded-t-3xl bg-white p-5 text-[#111827] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between border-b border-gray-200 pb-3">
+              <h3 className="text-sm font-black tracking-wider uppercase">Categorías</h3>
+              <button
+                type="button"
+                onClick={() => setMobileCatsOpen(false)}
+                aria-label="Cerrar categorías"
+                className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111827] text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              {CATEGORIES.map((cat) => {
+                const active = !onlyFavorites && activeCat === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setOnlyFavorites(false);
+                      setActiveCat(cat.id);
+                      setMobileCatsOpen(false);
+                    }}
+                    className={`rounded-xl px-3.5 py-2.5 text-left text-xs font-bold tracking-wider uppercase ${
+                      active ? 'bg-[#15803D] text-white' : 'bg-[#F8FAFC] text-[#111827]'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
       <MysteryGiftModal
         open={giftModalOpen}
         unlocked={couponUnlocked}
