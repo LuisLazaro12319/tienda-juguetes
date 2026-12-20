@@ -114,62 +114,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 {product.description}
               </p>
 
-              {/* Selector de variante / personaje */}
-              <div className="mt-4">
-                <p className="text-xs font-bold text-[#111827]">
-                  Modelo / Color: <span className="font-medium text-gray-600">{colorName}</span>
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {product.colors.map((c) => {
-                    const active = c.name === colorName;
-                    return (
-                      <button
-                        key={c.name}
-                        type="button"
-                        onClick={() => setColorName(c.name)}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
-                          active
-                            ? 'border-[#15803D] bg-[#15803D] text-white'
-                            : 'border-gray-200 bg-white text-gray-800 hover:border-gray-400'
-                        }`}
-                      >
-                        <span
-                          className={`h-3.5 w-3.5 rounded-full border ${
-                            active ? 'border-white ring-2 ring-white/70' : 'border-black/20'
-                          }`}
-                          style={{ backgroundColor: c.hex }}
-                        />
-                        {c.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Selector de edición */}
-              <div className="mt-4">
-                <p className="text-xs font-bold text-[#111827]">Edición disponible:</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {product.editions.map((ed) => {
-                    const active = ed === edition;
-                    return (
-                      <button
-                        key={ed}
-                        type="button"
-                        onClick={() => setEdition(ed)}
-                        className={`min-h-[36px] min-w-[44px] rounded-xl border px-3 text-xs font-bold transition ${
-                          active
-                            ? 'border-[#15803D] bg-[#15803D] text-white'
-                            : 'border-gray-200 bg-white text-[#111827] hover:border-gray-400'
-                        }`}
-                      >
-                        {ed}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               {/* Papel de regalo navideño */}
               <label className="mt-4 flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3 text-xs">
                 <input

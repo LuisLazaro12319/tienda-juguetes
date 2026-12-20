@@ -592,17 +592,10 @@ export default function App() {
                   <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
                     <div>
                       <div className="flex items-center justify-between gap-1">
-                        <div className="flex items-center gap-1">
-                          {product.colors.map((c) => (
-                            <span
-                              key={c.name}
-                              title={c.name}
-                              className="h-3 w-3 rounded-full border border-black/15"
-                              style={{ backgroundColor: c.hex }}
-                            />
-                          ))}
-                        </div>
-                        <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-gray-600">
+                        <span className="truncate text-[10px] font-bold tracking-wide text-[#15803D] uppercase">
+                          {product.ageLabel}
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold text-gray-600">
                           <Star className="h-3 w-3 fill-[#FACC15] text-[#EAB308]" />
                           {product.rating}
                         </span>
@@ -630,29 +623,6 @@ export default function App() {
                             {formatARS(product.oldPrice)}
                           </span>
                         )}
-                      </div>
-
-                      {/* Selector rápido de edición */}
-                      <div className="mt-2.5 flex flex-wrap gap-1">
-                        {product.editions.map((ed) => {
-                          const active = activeEdition === ed;
-                          return (
-                            <button
-                              key={ed}
-                              type="button"
-                              onClick={() =>
-                                setSelectedEditions((prev) => ({ ...prev, [product.id]: ed }))
-                              }
-                              className={`h-6 rounded-md border px-1.5 text-[10px] font-bold transition sm:h-7 sm:px-2 sm:text-xs ${
-                                active
-                                  ? 'border-[#15803D] bg-[#15803D] text-white'
-                                  : 'border-gray-200 bg-[#F8FAFC] text-gray-700 hover:border-[#15803D]'
-                              }`}
-                            >
-                              {ed}
-                            </button>
-                          );
-                        })}
                       </div>
                     </div>
 
